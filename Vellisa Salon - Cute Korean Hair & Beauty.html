@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vellisa Salon ✨ — Cute Korean Hair & Beauty Studio</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Quicksand, Playfair Display, Nunito, Noto Sans KR -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Nunito:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            blush: {
+              light: '#FFF0F5',
+              DEFAULT: '#FDE2E4',
+              deep: '#F8C8DC',
+              rose: '#E89EB8',
+            },
+            cream: '#FFFBF7',
+            lavender: {
+              light: '#F4F0FA',
+              DEFAULT: '#EAE4F2',
+              deep: '#D3C5E5',
+            },
+            mint: {
+              light: '#EFFBF7',
+              DEFAULT: '#D8F3E8',
+            },
+            berry: {
+              light: '#7E6170',
+              DEFAULT: '#4A3540',
+              deep: '#33222B',
+            }
+          },
+          fontFamily: {
+            sans: ['Nunito', 'Noto Sans KR', 'Quicksand', 'sans-serif'],
+            display: ['Quicksand', 'Noto Sans KR', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+            kr: ['Noto Sans KR', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FFFBF7;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(253, 226, 228, 0.55) 0%, transparent 38%),
+        radial-gradient(circle at 88% 22%, rgba(234, 228, 242, 0.65) 0%, transparent 40%),
+        radial-gradient(circle at 18% 72%, rgba(216, 243, 232, 0.45) 0%, transparent 38%),
+        radial-gradient(circle at 85% 82%, rgba(248, 200, 220, 0.45) 0%, transparent 40%),
+        radial-gradient(rgba(232, 158, 184, 0.22) 1.5px, transparent 1.5px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 26px 26px;
+      background-attachment: fixed;
+      color: #4A3540;
+      font-family: 'Nunito', 'Noto Sans KR', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Decorative Floating Sparkles */
+    @keyframes sparkleFloat {
+      0%, 100% { transform: translateY(0px) scale(1); opacity: 0.55; }
+      50% { transform: translateY(-14px) scale(1.15); opacity: 0.9; }
+    }
+    .sparkle-bg {
+      animation: sparkleFloat 6s ease-in-out infinite;
+    }
+
+    /* Soft Pastel Shadows */
+    .pastel-shadow {
+      box-shadow: 0 12px 32px -8px rgba(232, 158, 184, 0.25);
+    }
+    .pastel-card-hover {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+    .pastel-card-hover:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 40px -10px rgba(232, 158, 184, 0.38);
+    }
+
+    /* Smooth Floating Animation */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(3deg); }
+    }
+    .animate-float {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+
+    /* Image Zoom */
+    .img-zoom {
+      transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .group:hover .img-zoom {
+      transform: scale(1.06);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFF0F5;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #F8C8DC;
+      border-radius: 9999px;
+    }
+
+    /* Hide scrollbar for horizontal pill lists */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Modal & Drawer Transitions */
+    .overlay-fade {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .overlay-fade.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-pop {
+      transform: translateY(20px) scale(0.95);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .overlay-fade.active .modal-pop {
+      transform: translateY(0) scale(1);
+    }
+    .drawer-slide {
+      transform: translateX(100%);
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .overlay-fade.active .drawer-slide {
+      transform: translateX(0);
+    }
+  </style>
+</head>
+<body class="relative overflow-x-hidden selection:bg-blush-deep selection:text-berry-deep">
+
+  <!-- Decorative Fixed Pastel Background Orbs & Sparkles -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+    <div class="absolute top-24 left-[6%] w-72 h-72 rounded-full bg-blush/50 blur-3xl"></div>
+    <div class="absolute top-[42%] right-[4%] w-80 h-80 rounded-full bg-lavender/60 blur-3xl"></div>
+    <div class="absolute bottom-24 left-[12%] w-64 h-64 rounded-full bg-mint/50 blur-3xl"></div>
+    <span class="sparkle-bg absolute top-32 right-[12%] text-2xl select-none">✨</span>
+    <span class="sparkle-bg absolute top-[28%] left-[5%] text-xl select-none" style="animation-delay:1.2s;">🌸</span>
+    <span class="sparkle-bg absolute top-[55%] right-[8%] text-xl select-none" style="animation-delay:2.1s;">💖</span>
+    <span class="sparkle-bg absolute bottom-40 left-[8%] text-2xl select-none" style="animation-delay:0.8s;">✧</span>
+    <span class="sparkle-bg absolute bottom-24 right-[15%] text-xl select-none" style="animation-delay:1.7s;">🌷</span>
+  </div>
+
+  <!-- 1. STICKY NAVIGATION BAR -->
+  <header class="fixed top-0 left-0 right-0 z-40 bg-cream/85 backdrop-blur-md border-b border-blush">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#home" class="flex items-center gap-2.5 group">
+        <span class="w-10 h-10 rounded-full bg-gradient-to-br from-blush to-lavender flex items-center justify-center text-lg shadow-sm group-hover:scale-105 transition-transform">
+          🌸
+        </span>
+        <div class="flex flex-col">
+          <span class="font-serif text-2xl font-semibold tracking-wide text-berry leading-none">
+            Vellisa
+          </span>
+          <span class="font-display text-[10px] font-semibold tracking-[0.2em] uppercase text-berry-light mt-0.5">
+            Salon • 뷰티
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Links -->
+      <nav class="hidden md:flex items-center space-x-8 font-display font-medium text-sm text-berry-light">
+        <a href="#home" class="hover:text-berry transition-colors">Home</a>
+        <a href="#services" class="hover:text-berry transition-colors">Services</a>
+        <a href="#gallery" class="hover:text-berry transition-colors">Gallery</a>
+        <a href="#store" class="hover:text-berry transition-colors">Store</a>
+        <a href="#reviews" class="hover:text-berry transition-colors">Reviews</a>
+        <a href="#contact" class="hover:text-berry transition-colors">Contact</a>
+      </nav>
+
+      <!-- Actions: Cart + Book Now -->
+      <div class="flex items-center gap-3">
+        <!-- Cart Button -->
+        <button onclick="openCartDrawer()" class="relative p-2.5 rounded-full bg-blush-light hover:bg-blush text-berry transition-colors" aria-label="Open Cart">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007zM8.625 10.5a.375.375 0 11-.75 0 .375.375 0 01.75 0zm7.5 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/>
+          </svg>
+          <span id="cart-badge" class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-blush-rose text-white text-[11px] font-bold flex items-center justify-center shadow-sm">
+            0
+          </span>
+        </button>
+
+        <!-- Book Now Button -->
+        <button onclick="openBookingModal()" class="hidden sm:inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-berry text-white font-display font-semibold text-xs tracking-wider uppercase hover:bg-berry-deep shadow-md hover:shadow-lg transition-all">
+          <span>Book Now • 예약하기</span>
+          <span>✨</span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-full bg-blush-light text-berry" aria-label="Menu">
+          <svg id="menu-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 7.5h16.5M3.75 12h16.5m-16.5 4.5h16.5"/>
+          </svg>
+          <svg id="menu-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden bg-cream border-t border-blush px-5 py-5 space-y-3 font-display font-medium text-berry">
+      <a href="#home" onclick="toggleMobileMenu()" class="block py-2 border-b border-blush-light">Home</a>
+      <a href="#services" onclick="toggleMobileMenu()" class="block py-2 border-b border-blush-light">Services</a>
+      <a href="#gallery" onclick="toggleMobileMenu()" class="block py-2 border-b border-blush-light">Gallery</a>
+      <a href="#store" onclick="toggleMobileMenu()" class="block py-2 border-b border-blush-light">Store</a>
+      <a href="#reviews" onclick="toggleMobileMenu()" class="block py-2 border-b border-blush-light">Reviews</a>
+      <a href="#contact" onclick="toggleMobileMenu()" class="block py-2 border-b border-blush-light">Contact</a>
+      <button onclick="toggleMobileMenu(); openBookingModal();" class="w-full mt-2 py-3.5 rounded-full bg-berry text-white font-semibold text-xs uppercase tracking-wider">
+        Book Now • 예약하기 ✨
+      </button>
+    </div>
+  </header>
+
+  <!-- 2. CUTE HERO SECTION -->
+  <section id="home" class="relative z-10 pt-28 pb-16 sm:pt-36 sm:pb-24 overflow-hidden">
+    <!-- Decorative Soft Blobs -->
+    <div class="absolute top-20 -left-20 w-72 h-72 rounded-full bg-blush/60 blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-10 -right-20 w-80 h-80 rounded-full bg-lavender/80 blur-3xl pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Text Content -->
+        <div class="lg:col-span-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/85 border border-blush shadow-sm mb-6">
+            <span class="text-sm">✨</span>
+            <span class="font-display font-semibold text-xs tracking-wider text-berry-light">
+              안녕하세요 (Ann-yeong-ha-se-yo) • Korean Beauty Studio
+            </span>
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-6xl font-semibold text-berry leading-[1.12] mb-6">
+            Soft Glow, <br>
+            <span class="italic font-normal text-blush-rose">Dreamy Hair</span> &amp; Cute Vibes 🌸
+          </h1>
+
+          <p class="text-base sm:text-lg text-berry-light font-normal leading-relaxed max-w-lg mx-auto lg:mx-0 mb-8">
+            Welcome to <strong>Vellisa Salon</strong> — your cozy pastel sanctuary for silky Korean perms, wispy curtain bangs, glossy hair spa rituals, and adorable beauty essentials.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+            <button onclick="openBookingModal()" class="w-full sm:w-auto px-8 py-4 rounded-full bg-berry text-white font-display font-semibold text-sm tracking-wide hover:bg-berry-deep pastel-shadow transition-all">
+              Book an Appointment 🎀
+            </button>
+            <a href="#store" class="w-full sm:w-auto px-8 py-4 rounded-full bg-white/90 text-berry border border-blush-deep font-display font-semibold text-sm tracking-wide hover:bg-blush-light transition-all">
+              Shop Beauty Store 🛍️
+            </a>
+          </div>
+
+          <!-- Cute Mini Highlights -->
+          <div class="mt-10 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-xs font-display font-semibold text-berry-light">
+            <span class="flex items-center gap-1.5">💖 100% Gentle Korean Products</span>
+            <span class="flex items-center gap-1.5">⭐ 4.9/5 Happy Clients</span>
+          </div>
+        </div>
+
+        <!-- Hero Visual Collage -->
+        <div class="lg:col-span-6 relative">
+          <div class="relative mx-auto max-w-md lg:max-w-lg">
+            <!-- Main Arch Image -->
+            <div class="rounded-t-[160px] rounded-b-[40px] overflow-hidden border-8 border-white pastel-shadow aspect-[4/5] bg-blush">
+              <img
+                src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=900&q=80"
+                onerror="this.onerror=null;this.src='https://placehold.co/600x750/FDE2E4/4A3540?text=Vellisa+Salon';"
+                alt="Dreamy Korean hairstyle at Vellisa Salon"
+                class="w-full h-full object-cover"
+              >
+            </div>
+
+            <!-- Floating Cute Badge 1 -->
+            <div class="animate-float absolute -left-4 sm:-left-8 bottom-12 bg-white/95 backdrop-blur-sm px-4 py-3 rounded-2xl border border-blush pastel-shadow flex items-center gap-3">
+              <span class="text-2xl">🌷</span>
+              <div>
+                <p class="font-display font-bold text-xs text-berry">Silky Gloss Spa</p>
+                <p class="text-[11px] text-berry-light">Starting at ₹1,299</p>
+              </div>
+            </div>
+
+            <!-- Floating Cute Badge 2 -->
+            <div class="animate-float absolute -right-2 sm:-right-6 top-16 bg-lavender-light/95 backdrop-blur-sm px-4 py-2.5 rounded-full border border-lavender-deep pastel-shadow" style="animation-delay: 1.5s;">
+              <span class="font-display font-bold text-xs text-berry">✨ Pastel Vibes Only</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. SERVICES SECTION (TABBED) -->
+  <section id="services" class="relative z-10 py-20 sm:py-24 bg-cream/65 backdrop-blur-[2px]">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <!-- Header -->
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="inline-block px-4 py-1 rounded-full bg-blush-light text-berry-light font-display font-semibold text-xs uppercase tracking-widest mb-3">
+          Our Menu • 서비스 ✨
+        </span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-berry mb-4">
+          Pamper Yourself
+        </h2>
+        <p class="text-sm sm:text-base text-berry-light">
+          Sweet, gentle care tailored to your vibe. Every treatment includes a complimentary herbal tea &amp; scalp consultation.
+        </p>
+      </div>
+
+      <!-- Category Pill Tabs -->
+      <div class="flex flex-wrap justify-center gap-3 mb-12">
+        <button onclick="switchServiceTab('haircuts')" data-tab="haircuts" class="service-tab px-6 py-2.5 rounded-full font-display font-semibold text-sm transition-all bg-berry text-white shadow-md">
+          ✂️ Haircuts &amp; Styling
+        </button>
+        <button onclick="switchServiceTab('perms')" data-tab="perms" class="service-tab px-6 py-2.5 rounded-full font-display font-semibold text-sm transition-all bg-blush-light text-berry hover:bg-blush">
+          🌸 Coloring &amp; Perms
+        </button>
+        <button onclick="switchServiceTab('spa')" data-tab="spa" class="service-tab px-6 py-2.5 rounded-full font-display font-semibold text-sm transition-all bg-blush-light text-berry hover:bg-blush">
+          🧖‍♀️ Korean Skin &amp; Spa
+        </button>
+      </div>
+
+      <!-- Services Grid -->
+      <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. GALLERY SECTION (FILTERABLE) -->
+  <section id="gallery" class="relative z-10 py-20 sm:py-24 bg-gradient-to-b from-blush-light/60 to-lavender-light/50 border-y border-blush">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <!-- Header -->
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="inline-block px-4 py-1 rounded-full bg-white text-berry-light font-display font-semibold text-xs uppercase tracking-widest mb-3 border border-blush">
+          예쁘다 (Yeppeuda) • Lookbook 📸
+        </span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-berry mb-4">
+          Cute Moments &amp; Styles
+        </h2>
+        <p class="text-sm sm:text-base text-berry-light">
+          Take a peek at our favorite wispy cuts, pastel nails, and cozy salon corners.
+        </p>
+      </div>
+
+      <!-- Filter Tags -->
+      <div class="flex flex-wrap justify-center gap-2.5 mb-12">
+        <button onclick="filterGallery('all')" data-filter="all" class="gallery-filter px-5 py-2 rounded-full font-display font-semibold text-xs uppercase tracking-wider bg-berry text-white shadow-sm transition-all">
+          All
+        </button>
+        <button onclick="filterGallery('hairstyles')" data-filter="hairstyles" class="gallery-filter px-5 py-2 rounded-full font-display font-semibold text-xs uppercase tracking-wider bg-white text-berry border border-blush hover:bg-blush-light transition-all">
+          Hairstyles
+        </button>
+        <button onclick="filterGallery('nails')" data-filter="nails" class="gallery-filter px-5 py-2 rounded-full font-display font-semibold text-xs uppercase tracking-wider bg-white text-berry border border-blush hover:bg-blush-light transition-all">
+          Nails
+        </button>
+        <button onclick="filterGallery('vibes')" data-filter="vibes" class="gallery-filter px-5 py-2 rounded-full font-display font-semibold text-xs uppercase tracking-wider bg-white text-berry border border-blush hover:bg-blush-light transition-all">
+          Vibes
+        </button>
+      </div>
+
+      <!-- Gallery Grid -->
+      <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. BEAUTY STORE SECTION -->
+  <section id="store" class="relative z-10 py-20 sm:py-24 bg-cream/65 backdrop-blur-[2px]">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <!-- Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+        <div>
+          <span class="inline-block px-4 py-1 rounded-full bg-lavender text-berry font-display font-semibold text-xs uppercase tracking-widest mb-3">
+            쇼핑 (Shopping) • Vellisa Shop 🛍️
+          </span>
+          <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-berry">
+            Take the Glow Home
+          </h2>
+        </div>
+        <button onclick="openCartDrawer()" class="inline-flex items-center gap-2 self-start md:self-auto px-5 py-2.5 rounded-full bg-blush-light border border-blush-deep text-berry font-display font-semibold text-sm hover:bg-blush transition-colors">
+          <span>View Cart</span>
+          <span id="store-cart-count" class="px-2 py-0.5 rounded-full bg-berry text-white text-xs">0</span>
+        </button>
+      </div>
+
+      <!-- Products Grid -->
+      <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. REVIEWS SECTION -->
+  <section id="reviews" class="relative z-10 py-20 sm:py-24 bg-gradient-to-tr from-lavender-light/85 via-blush-light/85 to-cream/85 border-t border-blush">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="inline-block px-4 py-1 rounded-full bg-white text-berry-light font-display font-semibold text-xs uppercase tracking-widest mb-3 border border-blush">
+          리뷰 (Reviews) • Love Notes 💌
+        </span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-berry mb-4">
+          Happy Clients Say
+        </h2>
+        <p class="text-sm sm:text-base text-berry-light">
+          Real smiles and silky hair days from our lovely Vellisa community.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+        <!-- Review 1 -->
+        <div class="bg-white/90 rounded-3xl p-7 border border-blush pastel-card-hover flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-1 text-amber-400 text-lg mb-4">★★★★★</div>
+            <p class="text-sm sm:text-base text-berry leading-relaxed mb-6 italic">
+              "The cutest salon ever! I got wispy Korean curtain bangs and a glossy hair spa — my hair has never felt this soft and bouncy. Literally felt like I was in Seoul!"
+            </p>
+          </div>
+          <div class="flex items-center gap-3 pt-4 border-t border-blush-light">
+            <div class="w-10 h-10 rounded-full bg-blush flex items-center justify-center font-display font-bold text-berry">A</div>
+            <div>
+              <p class="font-display font-bold text-sm text-berry">Ananya S.</p>
+              <p class="text-xs text-berry-light">Curtain Bangs &amp; Spa</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="bg-lavender-light/90 rounded-3xl p-7 border border-lavender-deep pastel-card-hover flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-1 text-amber-400 text-lg mb-4">★★★★★</div>
+            <p class="text-sm sm:text-base text-berry leading-relaxed mb-6 italic">
+              "Such a sweet, calming vibe! Everyone is so gentle and patient. I also picked up the Peach Hair Mist and a pastel claw clip from their store — obsessed!"
+            </p>
+          </div>
+          <div class="flex items-center gap-3 pt-4 border-t border-lavender-deep/60">
+            <div class="w-10 h-10 rounded-full bg-lavender-deep flex items-center justify-center font-display font-bold text-berry">R</div>
+            <div>
+              <p class="font-display font-bold text-sm text-berry">Riya P.</p>
+              <p class="text-xs text-berry-light">Milk Tea Hair Color</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="bg-white/90 rounded-3xl p-7 border border-blush pastel-card-hover flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-1 text-amber-400 text-lg mb-4">★★★★★</div>
+            <p class="text-sm sm:text-base text-berry leading-relaxed mb-6 italic">
+              "Got my first C-Curl perm here and I am in love! Zero frizz, super natural bounce, and the herbal tea they serve while you wait is such a lovely touch."
+            </p>
+          </div>
+          <div class="flex items-center gap-3 pt-4 border-t border-blush-light">
+            <div class="w-10 h-10 rounded-full bg-blush flex items-center justify-center font-display font-bold text-berry">M</div>
+            <div>
+              <p class="font-display font-bold text-sm text-berry">Meera K.</p>
+              <p class="text-xs text-berry-light">Korean C-Curl Perm</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6.5 ABOUT THE OWNER & SEND A MESSAGE SECTION -->
+  <section id="contact" class="relative z-10 py-20 sm:py-24 border-t border-blush">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="inline-block px-4 py-1 rounded-full bg-white text-berry-light font-display font-semibold text-xs uppercase tracking-widest mb-3 border border-blush">
+          연락하기 (Contact) • Say Hello 💌
+        </span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-berry mb-4">
+          Visit or Message Us
+        </h2>
+        <p class="text-sm sm:text-base text-berry-light">
+          Have a question or want to chat about your dream hairstyle? Send us a cute note anytime!
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <!-- Owner & Salon Info Card -->
+        <div class="lg:col-span-5 bg-white/90 backdrop-blur-sm rounded-3xl p-8 border-2 border-blush pastel-shadow flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-4 mb-6">
+              <div class="w-16 h-16 rounded-full bg-gradient-to-br from-blush to-lavender flex items-center justify-center text-3xl shadow-sm">
+                🌷
+              </div>
+              <div>
+                <p class="text-xs font-display font-bold uppercase tracking-widest text-blush-rose">About the Owner</p>
+                <h3 class="font-serif text-2xl font-semibold text-berry">Your Name</h3>
+              </div>
+            </div>
+
+            <p class="text-sm text-berry-light leading-relaxed mb-8">
+              Welcome to <strong>Vellisa Salon</strong>! Every detail here is created to give you a warm, relaxing, and adorable Korean salon experience.
+            </p>
+
+            <div class="space-y-4 text-sm">
+              <div class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-blush-light/60 border border-blush/60">
+                <span class="text-xl">👤</span>
+                <div>
+                  <p class="font-display font-bold text-xs uppercase tracking-wider text-berry-light">Owner Name</p>
+                  <p class="font-semibold text-berry mt-0.5">Your Name</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-lavender-light/70 border border-lavender-deep/50">
+                <span class="text-xl">📞</span>
+                <div>
+                  <p class="font-display font-bold text-xs uppercase tracking-wider text-berry-light">Contact</p>
+                  <p class="font-semibold text-berry mt-0.5">Your Phone / Email</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-mint-light/80 border border-mint">
+                <span class="text-xl">📍</span>
+                <div>
+                  <p class="font-display font-bold text-xs uppercase tracking-wider text-berry-light">Address</p>
+                  <p class="font-semibold text-berry mt-0.5">Your Address</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p class="mt-6 text-xs font-display font-semibold text-berry-light text-center">
+            화이팅 (Hwaiting) • See you soon! ✨
+          </p>
+        </div>
+
+        <!-- Send a Message Form -->
+        <div class="lg:col-span-7 bg-white/90 backdrop-blur-sm rounded-3xl p-8 border-2 border-lavender-deep/60 pastel-shadow">
+          <div class="mb-6">
+            <span class="text-xs font-display font-bold uppercase tracking-widest text-blush-rose">메시지 보내기 (Send a Message)</span>
+            <h3 class="font-serif text-3xl font-semibold text-berry mt-1">Drop a Sweet Note</h3>
+          </div>
+
+          <form id="contact-form" onsubmit="submitMessage(event)" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-display font-bold text-berry-light mb-1.5">Your Name</label>
+                <input type="text" id="msg-name" required placeholder="Enter your name"
+                  class="w-full px-4 py-3 rounded-2xl bg-cream border border-blush focus:outline-none focus:border-blush-rose text-sm text-berry">
+              </div>
+              <div>
+                <label class="block text-xs font-display font-bold text-berry-light mb-1.5">Email / Phone</label>
+                <input type="text" id="msg-contact" required placeholder="Your email or phone"
+                  class="w-full px-4 py-3 rounded-2xl bg-cream border border-blush focus:outline-none focus:border-blush-rose text-sm text-berry">
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-display font-bold text-berry-light mb-1.5">Your Message</label>
+              <textarea id="msg-text" rows="5" required placeholder="Write your message here... (궁금한 점을 적어주세요!)"
+                class="w-full px-4 py-3 rounded-2xl bg-cream border border-blush focus:outline-none focus:border-blush-rose text-sm text-berry resize-none"></textarea>
+            </div>
+
+            <button type="submit" class="w-full py-4 rounded-full bg-berry hover:bg-berry-deep text-white font-display font-bold text-sm tracking-wide shadow-md hover:shadow-lg transition-all">
+              Send Message / 메시지 보내기 💌
+            </button>
+          </form>
+
+          <div id="msg-success" class="hidden mt-5 p-4 rounded-2xl bg-blush-light border border-blush-deep text-center">
+            <p class="font-display font-bold text-sm text-berry">
+              감사합니다 (Gamsahamnida)! 💖 Your message has been sent!
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. FOOTER -->
+  <footer class="relative z-10 bg-berry text-blush-light pt-16 pb-10">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-white/15">
+        <!-- Brand -->
+        <div class="md:col-span-2">
+          <div class="flex items-center gap-2.5 mb-4">
+            <span class="w-9 h-9 rounded-full bg-blush text-lg flex items-center justify-center">🌸</span>
+            <span class="font-serif text-3xl font-semibold text-white">Vellisa Salon</span>
+          </div>
+          <p class="text-sm text-blush/80 max-w-sm leading-relaxed mb-5">
+            A cute, cozy Korean-style hair &amp; beauty sanctuary designed to make every visit feel like a soft daydream.
+          </p>
+          <a href="#contact" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-xs font-display font-semibold text-white transition-colors">
+            <span>💌</span> Owner: Your Name
+          </a>
+        </div>
+
+        <!-- Hours & Location -->
+        <div>
+          <h4 class="font-display font-bold text-xs uppercase tracking-widest text-blush-deep mb-4">Visit Us</h4>
+          <ul class="space-y-2 text-sm text-blush/85">
+            <li>Tue – Sun: 10:30 AM – 8:00 PM</li>
+            <li class="text-blush/60">Monday: Closed</li>
+          </ul>
+          <p class="text-xs text-blush/70 mt-4 leading-relaxed">
+            Your Address
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="font-display font-bold text-xs uppercase tracking-widest text-blush-deep mb-4">Quick Links</h4>
+          <ul class="space-y-2.5 text-sm text-blush/85">
+            <li><a href="#services" class="hover:text-white transition-colors">Services &amp; Menu</a></li>
+            <li><a href="#gallery" class="hover:text-white transition-colors">Style Gallery</a></li>
+            <li><a href="#store" class="hover:text-white transition-colors">Beauty Store</a></li>
+            <li><a href="#reviews" class="hover:text-white transition-colors">Client Reviews</a></li>
+            <li><a href="#contact" class="hover:text-white transition-colors">Send a Message</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-blush/60 gap-3">
+        <p>© 2026 Vellisa Salon • 감사합니다 (Gamsahamnida) ✨</p>
+        <p>Your Phone / Email</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 8. INTERACTIVE BOOKING MODAL -->
+  <div id="booking-modal" class="overlay-fade fixed inset-0 z-50 flex items-center justify-center p-4 bg-berry-deep/50 backdrop-blur-sm">
+    <div class="modal-pop relative w-full max-w-md bg-cream rounded-3xl border-2 border-blush shadow-2xl overflow-hidden max-h-[92vh] overflow-y-auto">
+      <button onclick="closeBookingModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-blush-light hover:bg-blush text-berry flex items-center justify-center transition-colors" aria-label="Close">
+        ✕
+      </button>
+
+      <!-- Booking Form -->
+      <div id="booking-form-view" class="p-6 sm:p-8">
+        <div class="mb-5">
+          <span class="text-xs font-display font-bold uppercase tracking-widest text-blush-rose">Reserve Your Spot ✨</span>
+          <h3 class="font-serif text-3xl font-semibold text-berry mt-1">Book Appointment</h3>
+        </div>
+
+        <form id="booking-form" onsubmit="submitBooking(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-display font-bold text-berry-light mb-1">Your Name</label>
+            <input type="text" id="book-name" required placeholder="e.g., Priya Sharma"
+              class="w-full px-4 py-3 rounded-2xl bg-white border border-blush focus:outline-none focus:border-blush-rose text-sm text-berry">
+          </div>
+
+          <div>
+            <label class="block text-xs font-display font-bold text-berry-light mb-1">Phone / WhatsApp</label>
+            <input type="tel" id="book-phone" required placeholder="+91 98765 43210"
+              class="w-full px-4 py-3 rounded-2xl bg-white border border-blush focus:outline-none focus:border-blush-rose text-sm text-berry">
+          </div>
+
+          <div>
+            <label class="block text-xs font-display font-bold text-berry-light mb-1">Choose Service</label>
+            <select id="book-service" required
+              class="w-full px-4 py-3 rounded-2xl bg-white border border-blush focus:outline-none focus:border-blush-rose text-sm text-berry">
+              <option value="Wispy Curtain Bangs Cut (₹1,199)">Wispy Curtain Bangs Cut — ₹1,199</option>
+              <option value="Layered Korean Haircut (₹1,499)">Layered Korean Haircut — ₹1,499</option>
+              <option value="Soft Gloss Blow-Dry (₹899)">Soft Gloss Blow-Dry — ₹899</option>
+              <option value="Milk Tea / Ash Brown Color (₹3,499)">Milk Tea / Ash Brown Color — ₹3,499</option>
+              <option value="Korean C-Curl / S-Wave Perm (₹4,299)">Korean C-Curl / S-Wave Perm — ₹4,299</option>
+              <option value="Glass Skin Facial (₹2,299)">Glass Skin Facial — ₹2,299</option>
+              <option value="Botanical Head Spa (₹1,799)">Botanical Head Spa — ₹1,799</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-display font-bold text-berry-light mb-1">Date</label>
+              <input type="date" id="book-date" required
+                class="w-full px-3 py-3 rounded-2xl bg-white border border-blush focus:outline-none focus:border-blush-rose text-sm text-berry">
+            </div>
+            <div>
+              <label class="block text-xs font-display font-bold text-berry-light mb-1">Time</label>
+              <select id="book-time" required
+                class="w-full px-3 py-3 rounded-2xl bg-white border border-blush focus:outline-none focus:border-blush-rose text-sm text-berry">
+                <option value="11:00 AM">11:00 AM</option>
+                <option value="01:00 PM">01:00 PM</option>
+                <option value="03:00 PM">03:00 PM</option>
+                <option value="05:00 PM">05:00 PM</option>
+                <option value="06:30 PM">06:30 PM</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full mt-2 py-3.5 rounded-full bg-berry hover:bg-berry-deep text-white font-display font-bold text-sm tracking-wide shadow-md transition-all">
+            Confirm Booking 🌸
+          </button>
+        </form>
+      </div>
+
+      <!-- Confirmation View -->
+      <div id="booking-success-view" class="hidden p-8 text-center">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-blush flex items-center justify-center text-3xl">
+          🎀
+        </div>
+        <h3 class="font-serif text-3xl font-semibold text-berry mb-2">Yay! You're Booked</h3>
+        <p id="booking-summary" class="text-sm text-berry-light leading-relaxed mb-6">
+          We can't wait to pamper you at Vellisa Salon!
+        </p>
+        <button onclick="closeBookingModal()" class="px-8 py-3 rounded-full bg-berry text-white font-display font-semibold text-sm hover:bg-berry-deep transition-colors">
+          Done ✨
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9. SLIDE-OVER CART DRAWER -->
+  <div id="cart-drawer" class="overlay-fade fixed inset-0 z-50 flex justify-end bg-berry-deep/45 backdrop-blur-sm">
+    <div class="drawer-slide w-full max-w-sm bg-cream h-full flex flex-col border-l-2 border-blush shadow-2xl">
+      <!-- Header -->
+      <div class="p-6 border-b border-blush flex items-center justify-between bg-blush-light/60">
+        <h3 class="font-serif text-2xl font-semibold text-berry">Your Cute Bag 🛍️</h3>
+        <button onclick="closeCartDrawer()" class="w-8 h-8 rounded-full bg-white text-berry hover:bg-blush flex items-center justify-center transition-colors">
+          ✕
+        </button>
+      </div>
+
+      <!-- Cart Items -->
+      <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Cart Footer -->
+      <div class="p-6 border-t border-blush bg-white">
+        <div class="flex items-center justify-between mb-4">
+          <span class="font-display font-semibold text-berry-light">Subtotal</span>
+          <span id="cart-total" class="font-display font-bold text-xl text-berry">₹0</span>
+        </div>
+        <button onclick="checkoutCart()" class="w-full py-3.5 rounded-full bg-berry hover:bg-berry-deep text-white font-display font-bold text-sm shadow-md transition-all">
+          Checkout Now ✨
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-6 py-3 rounded-full bg-berry text-white font-display font-semibold text-sm shadow-lg opacity-0 pointer-events-none transition-all duration-300">
+    Added to bag 🌸
+  </div>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    // 1. SERVICES DATA (INR)
+    const servicesData = {
+      haircuts: [
+        { name: "Wispy Curtain Bangs Cut", price: "₹1,199", icon: "✂️", desc: "Soft cheekbone-framing layers with a light, airy finish." },
+        { name: "Layered Korean Haircut", price: "₹1,499", icon: "🌸", desc: "Personalized face-framing layers with silky blow-dry." },
+        { name: "Soft Gloss Blow-Dry", price: "₹899", icon: "✨", desc: "Bouncy salon curls or sleek mirror-shine finish." },
+        { name: "Cute Bob / Tassel Cut", price: "₹1,299", icon: "🎀", desc: "Fresh, effortless bob styled to suit your face shape." }
+      ],
+      perms: [
+        { name: "Korean C-Curl / S-Wave Perm", price: "₹4,299", icon: "🌊", desc: "Low-damage digital perm for natural, bouncy waves." },
+        { name: "Milk Tea / Ash Brown Color", price: "₹3,499", icon: "🧋", desc: "Soft muted pastel-brown tones for a dreamy glow." },
+        { name: "Root Volume Perm", price: "₹1,999", icon: "🌷", desc: "Gentle lift right at the roots for all-day fullness." },
+        { name: "Pink / Lavender Gloss Tint", price: "₹2,499", icon: "💜", desc: "Ammonia-free translucent glaze with intense shine." }
+      ],
+      spa: [
+        { name: "Botanical Head Spa", price: "₹1,799", icon: "🫧", desc: "Warm mist detox, scalp massage & soothing floral mask." },
+        { name: "Glass Skin Facial", price: "₹2,299", icon: "✨", desc: "Deep hydration ritual for dewy, plump Korean skin." },
+        { name: "Silky Keratin Hair Mask", price: "₹1,499", icon: "💖", desc: "Intensive repair treatment for soft, tangle-free hair." },
+        { name: "Pastel Gel Manicure", price: "₹1,099", icon: "💅", desc: "Cuticle care with glossy blush or lavender gel polish." }
+      ]
+    };
+
+    // 2. GALLERY DATA
+    const galleryData = [
+      { category: "hairstyles", title: "Soft Curtain Layers", tag: "Hairstyles", img: "https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=800&q=80" },
+      { category: "nails", title: "Blush Jelly Nails", tag: "Nails", img: "https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=80" },
+      { category: "vibes", title: "Cozy Pastel Corner", tag: "Vibes", img: "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=800&q=80" },
+      { category: "hairstyles", title: "Dreamy S-Wave Perm", tag: "Hairstyles", img: "https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=800&q=80" },
+      { category: "nails", title: "Pearl Gloss Finish", tag: "Nails", img: "https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=800&q=80" },
+      { category: "vibes", title: "Herbal Tea & Care", tag: "Vibes", img: "https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=800&q=80" }
+    ];
+
+    // 3. STORE PRODUCTS DATA (INR)
+    const productsData = [
+      { id: 1, name: "Silk Petal Hair Serum", price: 899, badge: "Bestseller", img: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=600&q=80" },
+      { id: 2, name: "Glossy Honey Hair Mask", price: 1199, badge: "New", img: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=600&q=80" },
+      { id: 3, name: "Pastel Cloud Claw Clip", price: 349, badge: "Cute Pick", img: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=600&q=80" },
+      { id: 4, name: "Rose Dew Scalp Mist", price: 699, badge: "Hydrating", img: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=600&q=80" }
+    ];
+
+    let cart = [];
+
+    // Render Services
+    function switchServiceTab(tab) {
+      document.querySelectorAll('.service-tab').forEach(btn => {
+        if (btn.dataset.tab === tab) {
+          btn.className = "service-tab px-6 py-2.5 rounded-full font-display font-semibold text-sm transition-all bg-berry text-white shadow-md";
+        } else {
+          btn.className = "service-tab px-6 py-2.5 rounded-full font-display font-semibold text-sm transition-all bg-blush-light text-berry hover:bg-blush";
+        }
+      });
+
+      const grid = document.getElementById('services-grid');
+      const items = servicesData[tab] || [];
+      grid.innerHTML = items.map(s => `
+        <div class="bg-white rounded-3xl p-6 border border-blush pastel-card-hover flex items-center justify-between gap-4">
+          <div class="flex items-start gap-4">
+            <span class="w-12 h-12 shrink-0 rounded-2xl bg-blush-light flex items-center justify-center text-xl">${s.icon}</span>
+            <div>
+              <h3 class="font-display font-bold text-lg text-berry">${s.name}</h3>
+              <p class="text-xs text-berry-light mt-1 leading-relaxed">${s.desc}</p>
+            </div>
+          </div>
+          <div class="text-right shrink-0">
+            <p class="font-display font-bold text-base text-berry mb-2">${s.price}</p>
+            <button onclick="openBookingModal('${s.name} (${s.price})')" class="px-4 py-1.5 rounded-full bg-lavender hover:bg-blush text-berry font-display font-bold text-xs transition-colors">
+              Book
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Render Gallery
+    function filterGallery(filter) {
+      document.querySelectorAll('.gallery-filter').forEach(btn => {
+        if (btn.dataset.filter === filter) {
+          btn.className = "gallery-filter px-5 py-2 rounded-full font-display font-semibold text-xs uppercase tracking-wider bg-berry text-white shadow-sm transition-all";
+        } else {
+          btn.className = "gallery-filter px-5 py-2 rounded-full font-display font-semibold text-xs uppercase tracking-wider bg-white text-berry border border-blush hover:bg-blush-light transition-all";
+        }
+      });
+
+      const filtered = filter === 'all' ? galleryData : galleryData.filter(item => item.category === filter);
+      const grid = document.getElementById('gallery-grid');
+      grid.innerHTML = filtered.map(item => `
+        <div class="group relative rounded-3xl overflow-hidden bg-white border-4 border-white pastel-shadow aspect-[4/5]">
+          <img src="${item.img}" onerror="this.onerror=null;this.src='https://placehold.co/600x750/FDE2E4/4A3540?text=${encodeURIComponent(item.title)}';" alt="${item.title}" class="w-full h-full object-cover img-zoom">
+          <div class="absolute inset-0 bg-gradient-to-t from-berry-deep/70 via-transparent to-transparent opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-5">
+            <span class="self-start px-3 py-1 rounded-full bg-blush/90 text-berry text-[10px] font-display font-bold uppercase tracking-wider mb-2">${item.tag}</span>
+            <h3 class="font-serif text-2xl text-white">${item.title}</h3>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Render Store Products
+    function renderProducts() {
+      const grid = document.getElementById('products-grid');
+      grid.innerHTML = productsData.map(p => `
+        <div class="bg-white rounded-3xl overflow-hidden border border-blush pastel-card-hover flex flex-col">
+          <div class="relative aspect-square bg-blush-light overflow-hidden">
+            <img src="${p.img}" onerror="this.onerror=null;this.src='https://placehold.co/500x500/EAE4F2/4A3540?text=${encodeURIComponent(p.name)}';" alt="${p.name}" class="w-full h-full object-cover">
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/90 text-berry text-[10px] font-display font-bold uppercase tracking-wider shadow-sm">
+              ${p.badge}
+            </span>
+          </div>
+          <div class="p-5 flex flex-col flex-1 justify-between">
+            <div>
+              <h3 class="font-display font-bold text-base text-berry mb-1">${p.name}</h3>
+              <p class="font-display font-bold text-lg text-blush-rose mb-4">₹${p.price}</p>
+            </div>
+            <button onclick="addToCart(${p.id})" class="w-full py-2.5 rounded-full bg-blush-light hover:bg-berry hover:text-white text-berry font-display font-bold text-xs uppercase tracking-wider transition-all">
+              Add to Cart +
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Cart Logic
+    function addToCart(productId) {
+      const product = productsData.find(p => p.id === productId);
+      const existing = cart.find(item => item.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+      updateCartUI();
+      showToast(`Added ${product.name} 🌸`);
+    }
+
+    function updateQty(productId, delta) {
+      const item = cart.find(i => i.id === productId);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.id !== productId);
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((sum, i) => sum + i.qty, 0);
+      const totalPrice = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+
+      document.getElementById('cart-badge').textContent = totalItems;
+      document.getElementById('store-cart-count').textContent = totalItems;
+      document.getElementById('cart-total').textContent = `₹${totalPrice.toLocaleString('en-IN')}`;
+
+      const container = document.getElementById('cart-items');
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12">
+            <span class="text-4xl mb-3">🛍️</span>
+            <p class="font-display font-bold text-berry">Your bag is empty</p>
+            <p class="text-xs text-berry-light mt-1">Add some cute beauty treats!</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = cart.map(item => `
+        <div class="flex items-center gap-3 bg-white p-3 rounded-2xl border border-blush">
+          <img src="${item.img}" alt="${item.name}" class="w-16 h-16 rounded-xl object-cover bg-blush-light">
+          <div class="flex-1 min-w-0">
+            <p class="font-display font-bold text-sm text-berry truncate">${item.name}</p>
+            <p class="text-xs text-blush-rose font-bold">₹${item.price}</p>
+          </div>
+          <div class="flex items-center gap-2 bg-blush-light rounded-full px-2 py-1">
+            <button onclick="updateQty(${item.id}, -1)" class="w-5 h-5 rounded-full bg-white text-berry text-xs font-bold flex items-center justify-center">-</button>
+            <span class="text-xs font-bold text-berry">${item.qty}</span>
+            <button onclick="updateQty(${item.id}, 1)" class="w-5 h-5 rounded-full bg-white text-berry text-xs font-bold flex items-center justify-center">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function checkoutCart() {
+      if (cart.length === 0) {
+        showToast("Your bag is empty 💕");
+        return;
+      }
+      cart = [];
+      updateCartUI();
+      closeCartDrawer();
+      showToast("Order placed! Thank you ✨");
+    }
+
+    function openCartDrawer() {
+      document.getElementById('cart-drawer').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeCartDrawer() {
+      document.getElementById('cart-drawer').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    // Booking Modal Logic
+    function openBookingModal(serviceName) {
+      document.getElementById('booking-form-view').classList.remove('hidden');
+      document.getElementById('booking-success-view').classList.add('hidden');
+      if (serviceName) {
+        const select = document.getElementById('book-service');
+        let matched = false;
+        for (let opt of select.options) {
+          if (opt.value.toLowerCase().includes(serviceName.split(' (')[0].toLowerCase())) {
+            opt.selected = true;
+            matched = true;
+            break;
+          }
+        }
+        if (!matched) {
+          select.add(new Option(serviceName, serviceName, true, true));
+        }
+      }
+      document.getElementById('booking-modal').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeBookingModal() {
+      document.getElementById('booking-modal').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    function submitBooking(e) {
+      e.preventDefault();
+      const name = document.getElementById('book-name').value.trim();
+      const service = document.getElementById('book-service').value;
+      const date = document.getElementById('book-date').value;
+      const time = document.getElementById('book-time').value;
+
+      document.getElementById('booking-summary').innerHTML = `
+        Thank you, <strong class="text-berry">${name}</strong>! 🌸<br><br>
+        We have reserved <strong class="text-berry">${service}</strong> for you on <strong class="text-berry">${date}</strong> at <strong class="text-berry">${time}</strong>. See you soon!
+      `;
+
+      document.getElementById('booking-form-view').classList.add('hidden');
+      document.getElementById('booking-success-view').classList.remove('hidden');
+      document.getElementById('booking-form').reset();
+    }
+
+    // Mobile Menu
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+      document.getElementById('menu-open').classList.toggle('hidden');
+      document.getElementById('menu-close').classList.toggle('hidden');
+    }
+
+    // Toast
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.style.opacity = '1';
+      toast.style.transform = 'translate(-50%, -8px)';
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translate(-50%, 0)';
+      }, 2200);
+    }
+
+    // Contact / Send a Message Form
+    function submitMessage(e) {
+      e.preventDefault();
+      const name = document.getElementById('msg-name').value.trim();
+      const successBox = document.getElementById('msg-success');
+      successBox.classList.remove('hidden');
+      showToast(`감사합니다, ${name}! Message sent 💌`);
+      document.getElementById('contact-form').reset();
+    }
+
+    // Close overlays on backdrop click
+    document.getElementById('booking-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'booking-modal') closeBookingModal();
+    });
+    document.getElementById('cart-drawer').addEventListener('click', (e) => {
+      if (e.target.id === 'cart-drawer') closeCartDrawer();
+    });
+
+    // Init
+    window.addEventListener('DOMContentLoaded', () => {
+      switchServiceTab('haircuts');
+      filterGallery('all');
+      renderProducts();
+      updateCartUI();
+      const today = new Date().toISOString().split('T')[0];
+      const dateInput = document.getElementById('book-date');
+      dateInput.min = today;
+      dateInput.value = today;
+    });
+  </script>
+</body>
+</html>
